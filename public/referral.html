@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Referral Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .box {
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+        }
+
+        .copy-btn {
+            padding: 8px 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .history-box {
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .empty {
+            text-align: center;
+            color: #666;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Referral Dashboard</h2>
+
+    <div class="box">
+        <h3>Your Referral Code</h3>
+        <p id="refCode" style="font-size:20px; font-weight:bold;"></p>
+    </div>
+
+    <div class="box">
+        <h3>Your Referral Link</h3>
+        <input id="refLink" readonly style="width:100%; padding:10px; border-radius:5px;">
+        <button class="copy-btn" onclick="copyLink()">Copy Link</button>
+    </div>
+
+    <div class="box">
+        <h3>Wallet Balance</h3>
+        <p style="font-size:22px; font-weight:bold;">₹ <span id="wallet">0</span></p>
+    </div>
+
+    <div class="box">
+    <h3>Withdraw Balance</h3>
+
+    <label>Withdrawal Amount (₹):</label>
+    <input id="withdrawAmount" type="number" min="50" placeholder="Enter amount"
+           style="width:100%; padding:10px; border-radius:5px; margin-bottom:10px; border:1px solid #ccc;">
+
+    <label>UPI ID:</label>
+    <input id="withdrawUpi" type="text" placeholder="example@ybl"
+           style="width:100%; padding:10px; border-radius:5px; margin-bottom:10px; border:1px solid #ccc;">
+
+    <label>Bank Account Number (optional):</label>
+    <input id="withdrawBank" type="text" placeholder="Enter account number"
+           style="width:100%; padding:10px; border-radius:5px; margin-bottom:10px; border:1px solid #ccc;">
+
+    <label>IFSC Code (optional):</label>
+    <input id="withdrawIfsc" type="text" placeholder="Enter IFSC"
+           style="width:100%; padding:10px; border-radius:5px; margin-bottom:10px; border:1px solid #ccc;">
+
+    <button onclick="requestWithdraw()" class="copy-btn">Request Withdrawal</button>
+
+    <p id="withdrawMsg" style="color:red; margin-top:10px; display:none;"></p>
+</div>
+
+<a href="referral-tree.html" class="copy-btn">View Referral Tree</a>
+
+<div class="box">
+    <h3>Withdraw Money</h3>
+
+    <input type="number" id="withdrawAmount" placeholder="Enter amount" 
+           style="width:100%; padding:10px; border-radius:6px; border:1px solid #ccc;">
+
+    <button class="copy-btn" style="margin-top:10px;" onclick="requestWithdraw()">
+        Request Withdrawal
+    </button>
+
+
+<script src="js/referral.js"></script>
+
+</body>
+</html>
